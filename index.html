@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#101418">
-  <meta name="version" content="venta-clean-v4">
+  <meta name="version" content="venta-clean-v6">
   <title>Venta-Clean SW | 3D Extract Builder</title>
   <style>
     :root {color-scheme:dark;--bg:#0c1014;--panel:#171d22;--surface:#242c31;--line:#344047;--text:#edf4ee;--muted:#9dabac;--green:#9be64b;--darkgreen:#205321;--warn:#f3c879;}
@@ -16,13 +16,28 @@
     #labels-btn{position:absolute;top:53px;right:12px;background:#182024ed;border:1px solid #45524b;border-radius:10px;color:#f1f7ef;padding:9px 11px;font-size:12px;z-index:2}#hud{position:absolute;left:12px;top:12px;pointer-events:none;color:#b5c2be;font-size:12px;max-width:70%;text-shadow:0 2px 5px #000a}#hud strong{color:white}#focus-btn{position:absolute;top:10px;right:12px;background:#182024ed;border:1px solid #45524b;border-radius:10px;color:#f1f7ef;padding:9px 11px;font-size:12px}
     .legend{position:absolute;bottom:10px;left:12px;display:flex;gap:12px;font-size:11px;color:#c9d3c9;background:#11191cbb;border-radius:10px;padding:8px 9px;backdrop-filter:blur(8px)}.dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;background:#d64b4b}.dot.green{background:var(--green)}.dot.dark{background:#205321}
     #dock{height:min(420px,49dvh);min-height:290px;background:var(--panel);border-top:1px solid var(--line);display:flex;flex-direction:column;flex:none;padding-bottom:env(safe-area-inset-bottom)}
-    .tabs{display:grid;grid-template-columns:repeat(4,1fr);padding:8px 10px 0;gap:5px;border-bottom:1px solid var(--line)}.tab{min-width:0;min-height:41px;background:none;border:0;color:#a4b2b3;font-weight:650;font-size:13px;border-bottom:3px solid transparent}.tab.active{color:#b9f991;border-bottom-color:var(--green)}.pane{display:none;overflow-y:auto;overscroll-behavior:contain;padding:13px 13px 24px;flex:1}.pane.active{display:block}
+    .tabs{display:flex;overflow-x:auto;scrollbar-width:none;padding:8px 10px 0;gap:5px;border-bottom:1px solid var(--line)}.tab{flex:1 0 auto;min-width:57px;min-height:41px;background:none;border:0;color:#a4b2b3;font-weight:650;font-size:13px;border-bottom:3px solid transparent}.tab.active{color:#b9f991;border-bottom-color:var(--green)}.pane{display:none;overflow-y:auto;overscroll-behavior:contain;padding:13px 13px 24px;flex:1}.pane.active{display:block}
     .row{display:flex;align-items:center;gap:8px}.grow{flex:1;min-width:0}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}label{display:block;color:#aabbb5;font-size:12px;margin-bottom:5px;font-weight:550}.field{margin-bottom:10px}input,select{display:block;min-width:0;width:100%;height:42px;border:1px solid #45504f;border-radius:10px;padding:8px 11px;background:#242c31;color:var(--text);outline:none}input:focus,select:focus{border-color:var(--green)}input[type=number]{font-variant-numeric:tabular-nums}
     .btn{border-radius:10px;border:1px solid #45554d;background:#2b3536;color:var(--text);min-height:43px;padding:9px 11px;font-weight:650}.btn.main{color:#10230e;background:var(--green);border-color:var(--green)}.btn.outline{background:#202b24;border-color:#567c4b;color:#dbffd0}.btn.danger{background:#372725;border-color:#7c4740;color:#ffc2b8}.btn.wide{width:100%}.btn.small{font-size:12px;min-height:34px;padding:6px 9px}
     .card{border:1px solid #394747;background:#1e272a;border-radius:12px;padding:11px;margin-bottom:10px}.card-title{font-size:13px;font-weight:750;margin-bottom:8px}.help{font-size:12px;color:#a2b4ae;line-height:1.45;margin:6px 0 11px}.subtitle{font-size:12px;color:var(--muted);margin-bottom:11px}.inline{display:flex;gap:8px;align-items:end}.inline>.field{flex:1;min-width:0}
     .scrolllist{display:flex;flex-direction:column;gap:6px}.item{width:100%;border-radius:10px;border:1px solid #394747;background:#242d30;text-align:left;padding:10px;color:var(--text);min-height:44px}.item.active{border-color:#9be64b;background:#283b29}.meta{display:block;color:var(--muted);font-size:11px;margin-top:3px}.section-title{font-weight:750;margin:13px 0 6px;font-size:13px}.chip{font-size:11px;display:inline-block;color:#d7f9c4;background:#31452c;border:1px solid #4a6d46;padding:4px 7px;border-radius:8px}
     #toast{position:absolute;z-index:12;left:50%;transform:translateX(-50%);top:75px;background:#162b22;border:1px solid #73a966;padding:10px 13px;border-radius:12px;box-shadow:0 4px 16px #000a;opacity:0;pointer-events:none;transition:opacity .2s;font-size:12px;white-space:nowrap;max-width:90vw;text-overflow:ellipsis;overflow:hidden}#toast.visible{opacity:1}
     #loadfile{display:none} .code{font-family:ui-monospace,monospace;font-size:12px;color:#bdc3bd}
+    #report-modal[hidden]{display:none!important}
+    #report-modal{position:fixed;inset:0;z-index:50;overflow-y:auto;background:#e7ebe8;color:#17241b;padding:10px;font:13px Arial,sans-serif}
+    .report-actions{position:sticky;top:0;background:#20352a;color:white;display:flex;gap:9px;padding:9px;border-radius:9px;z-index:2}
+    .report-sheet{background:white;width:min(100%,1120px);margin:15px auto;padding:18px;border:1px solid #c5d0c7;box-shadow:0 2px 15px #0001;page-break-after:always}
+    .report-sheet h2{margin:0 0 9px;font-size:20px}.report-sheet img{display:block;width:100%;object-fit:contain;border:1px solid #cad4ca;background:#101820;max-height:440px}
+    .report-table{width:100%;border-collapse:collapse;font-size:11px}.report-table th,.report-table td{border-bottom:1px solid #ddd;padding:5px 7px;text-align:left}.report-table th{background:#eaf1eb}
+    .report-double{display:grid;grid-template-columns:1fr 1fr;gap:12px}.report-muted{color:#5a6b61;font-size:11px;margin:7px 0}
+    .struct-card{border:1px solid #455b53;border-radius:12px;padding:12px;margin-bottom:12px;background:#212c2d}
+    #viewer .legend{flex-wrap:wrap;max-width:96%;row-gap:5px}
+    @media print{ @page{size:A4 landscape;margin:9mm}body{background:white!important;overflow:visible!important}#app,#elbow-picker,#toast{display:none!important}#report-modal{display:block!important;position:static!important;overflow:visible!important;background:white!important;padding:0!important}.report-actions{display:none!important}.report-sheet{width:100%!important;max-width:none;min-height:175mm;margin:0!important;padding:0!important;border:0!important;box-shadow:none!important;page-break-after:always}.report-sheet:last-child{page-break-after:auto}.report-sheet img{max-height:100mm!important}.report-double img{max-height:73mm!important}}
+    #elbow-picker[hidden]{display:none!important}
+    #elbow-picker{position:fixed;inset:0;z-index:30;background:#000b;display:flex;align-items:center;justify-content:center;padding:18px}
+    .elbow-picker-card{width:min(420px,100%);background:#1c2828;border:1px solid #648a60;border-radius:17px;padding:18px;box-shadow:0 12px 35px #0009}
+    #elbow-directions{margin:13px 0}#elbow-directions button{min-height:56px}
+
     .tools-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px}
     .component{padding:12px 9px;text-align:left;border-radius:12px;background:#293435;border:1px solid #46574b;min-height:59px;font-weight:700;font-size:13px;color:#e8f7e6}
     .component span{display:block;color:#a9bdb4;font-size:11px;font-weight:450;padding-top:4px}
@@ -55,10 +70,10 @@
 </head>
 <body>
 <div id="app">
-  <header><div><div class="brand">VENTA-CLEAN SW <span style="color:#96d65b">/ 3D EXTRACT</span></div><div class="sub">Kitchen extract schematic builder · v5.0</div></div><span class="tag">Manual elbows + callouts</span></header>
-  <div id="viewer"><div id="hud"><strong id="hudline">Canopy 1 · Outlet 1</strong><br>Drag to rotate · pinch to zoom</div><div id="viewer-tools"><button id="focus-btn" type="button">◎ Centre</button><button id="expand-btn" type="button">⛶ Expand</button><button id="labels-btn" type="button" aria-pressed="true">Aa Labels</button></div><div class="legend"><span><i class="dot"></i>Not cleaned</span><span><i class="dot green"></i>Cleaned</span><span><i class="dot dark"></i>Access panel</span></div></div>
+  <header><div><div class="brand">VENTA-CLEAN SW <span style="color:#96d65b">/ 3D EXTRACT</span></div><div class="sub">Kitchen extract schematic builder · v6.0</div></div><span class="tag">Walls · reports · spiral duct</span></header>
+  <div id="viewer"><div id="hud"><strong id="hudline">Canopy 1 · Outlet 1</strong><br>Drag to rotate · pinch to zoom</div><div id="viewer-tools"><button id="focus-btn" type="button">◎ Centre</button><button id="expand-btn" type="button">⛶ Expand</button><button id="labels-btn" type="button" aria-pressed="true">Aa Labels</button></div><div class="legend"><span><i class="dot"></i>Not cleaned</span><span><i class="dot green"></i>Cleaned</span><span><i class="dot dark"></i>Access panel</span><span><i class="dot" style="background:#edae51"></i>Partial</span><span><i class="dot" style="background:#71838a"></i>Unassigned / structure</span></div></div>
   <section id="dock">
-    <div class="tabs"><button class="tab active" data-tab="build">＋ Build</button><button class="tab" data-tab="edit">✎ Edit</button><button class="tab" data-tab="runs">⑂ Runs</button><button class="tab" data-tab="files">↧ Save</button></div>
+    <div class="tabs"><button class="tab active" data-tab="build">＋ Build</button><button class="tab" data-tab="edit">✎ Edit</button><button class="tab" data-tab="structure">▦ Structure</button><button class="tab" data-tab="runs">⑂ Runs</button><button class="tab" data-tab="report">▤ Report</button><button class="tab" data-tab="files">↧ Save</button></div>
     <div class="pane active" data-pane="build">
       <div class="card-title">Component library</div>
       <div class="tools-grid" id="component-library">
@@ -73,28 +88,31 @@
         <button class="component" type="button" data-component="silencer">▣ Silencer<span>Oversized inline section</span></button>
         <button class="component" type="button" data-component="axialfan">◉ Axial fan<span>Simple oversized cylinder / box</span></button>
         <button class="component" type="button" data-component="boxfan">▣ Box fan<span>Plain box-shaped fan</span></button>
-        <button class="component" type="button" data-component="box">▤ Plenum / box<span>Plain rectangular box</span></button>
+        <button class="component" type="button" data-component="box">▤ Equipment box<span>Label it Filter Box, Ozone Box, etc.</span></button>
         <button class="component terminal" type="button" data-component="raincowl">♧ Rain cowl<span>Tapered roof outlet</span></button>
         <button class="component terminal" type="button" data-component="hat">⌂ Chinaman’s hat<span>Overhanging roof outlet</span></button>
         <button class="component terminal" type="button" data-component="birdbeak">◢ Bird-beak outlet<span>Angled-cut discharge</span></button>
         <button class="component" type="button" data-component="panel">▤ Access panel<span>Square / oval on duct</span></button>
       </div>
-      <p class="help">Select the run and dimensions below. When changing direction, first add a manual 90° elbow — then continue in that direction. Elbows can have access panels and their own cleaning status.</p>
+      <p class="help">Choose a duct run. Tap a rectangular or spiral elbow, then tap which way it turns. The next duct follows that direction automatically. Elbows can have access panels and their own cleaning status.</p>
       <div class="row" style="margin-bottom:12px"><button class="btn outline grow" id="add-canopy">＋ Add canopy</button><button class="btn outline grow" id="add-outlet">＋ Outlet to canopy</button></div>
       <div class="field"><label for="build-run">Current duct run</label><select id="build-run"></select></div>
-      <div class="grid2"><div class="field"><label for="add-shape">Duct type</label><select id="add-shape"><option value="rect">□ Rectangular</option><option value="round">○ Circular</option></select></div><div class="field"><label for="add-dir">Direction (site axes)</label><select id="add-dir"><option value="up">↑ Up</option><option value="back">↗ Back</option><option value="right">→ Right</option><option value="left">← Left</option><option value="front">↙ Forward</option><option value="down">↓ Down</option></select></div></div>
+      <div class="grid2"><div class="field"><label for="add-shape">Duct type</label><select id="add-shape"><option value="rect">□ Rectangular</option><option value="round">○ Circular</option></select></div><div class="field"><label for="add-dir">Start direction (first section)</label><select id="add-dir"><option value="up">↑ Up</option><option value="back">↗ Back</option><option value="right">→ Right</option><option value="left">← Left</option><option value="front">↙ Forward</option><option value="down">↓ Down</option></select></div></div>
       <div class="grid2"><div class="field"><label for="add-length">Length (metres)</label><input id="add-length" type="number" inputmode="decimal" value="1.0" min="0.2" max="30" step="0.1"></div><div class="field"><label id="add-size-label" for="add-size">Duct width (mm)</label><select id="add-size"><option value="400">400</option><option value="500" selected>500</option><option value="600">600</option><option value="800">800</option><option value="1000">1000</option></select></div></div>
       <div class="field" id="build-height-row"><label for="add-height">Rectangular duct height (mm)</label><input id="add-height" type="number" inputmode="numeric" value="350" min="100" max="2000" step="50"></div>
       <button class="btn main wide" id="add-duct">＋ Add connected duct section</button>
-      <p class="help">Size changes automatically add a reducer/enlarger. Choose a 90° elbow before changing direction; older saved automatic bends remain visible. T-pieces support branches and merges. Schematic, not to scale.</p>
+      <p class="help">Straight duct follows the last section. To change direction, tap an elbow and choose its turn in the pop-up. Size changes add reducers automatically. T-pieces support branches and joins. Schematic, not to scale.</p>
     </div>
     <div class="pane" data-pane="edit">
       <div id="edit-none" class="card">Tap a duct section, elbow, access panel or canopy in the 3D view, or select an item in <b>Runs</b>.</div>
       <div id="edit-segment" hidden>
         <div class="card-title" id="edit-name">Selected component</div>
+        <div class="field" id="component-label-row"><label for="edit-component-label">Component label (shown on 3D schematic)</label><input id="edit-component-label" type="text" maxlength="45" placeholder="e.g. Filter Box / Ozone Box / UV Box" autocapitalize="words"><p class="help">Rename this individual fitting without changing its shape. Leave blank to use its normal component name.</p></div>
         <div class="grid2"><div class="field"><label for="edit-length">Length (m)</label><input id="edit-length" type="number" inputmode="decimal" step="0.1" min="0.2" max="30"></div><div class="field"><label for="edit-dir">Direction</label><select id="edit-dir"><option value="up">↑ Up</option><option value="down">↓ Down</option><option value="left">← Left</option><option value="right">→ Right</option><option value="front">↙ Forward</option><option value="back">↗ Back</option></select></div></div>
         <div class="grid2"><div class="field"><label for="edit-shape">Duct type</label><select id="edit-shape"><option value="rect">□ Rectangular</option><option value="round">○ Circular</option></select></div><div class="field"><label for="edit-size">Width / diameter (mm)</label><input id="edit-size" type="number" inputmode="numeric" min="100" max="2000" step="50"></div></div>
-        <div class="field" id="edit-height-row"><label for="edit-height">Rectangular height (mm)</label><input id="edit-height" type="number" inputmode="numeric" min="100" max="2000" step="50"></div><div class="field"><label for="edit-status">Cleaning status (also for fans and outlets)</label><select id="edit-status"><option value="notcleaned">Not cleaned (red)</option><option value="cleaned">Cleaned (green)</option></select></div><div class="row" style="margin:0 0 12px"><button class="btn grow" type="button" id="mark-cleaned">✓ Mark cleaned</button><button class="btn danger grow" type="button" id="mark-not-cleaned">✕ Not cleaned</button></div>
+        <div class="field" id="edit-height-row"><label for="edit-height">Rectangular height (mm)</label><input id="edit-height" type="number" inputmode="numeric" min="100" max="2000" step="50"></div><div class="field"><label for="edit-status">Cleaning status (separate from label)</label><select id="edit-status"><option value="unassigned">Unassigned (metal)</option><option value="cleaned">Cleaned (green)</option><option value="notcleaned">Not cleaned (red)</option><option value="partial">Partially cleaned (amber)</option><option value="inaccessible">Inaccessible / no access (red)</option><option value="survey">Survey only (metal)</option></select></div>
+        <div class="field"><label for="edit-notes">Survey / access notes</label><input id="edit-notes" type="text" maxlength="120" placeholder="e.g. Riser, no access"></div>
+        <div class="field"><label><input type="checkbox" id="edit-show-label" style="width:auto;height:auto;display:inline"> Show callout for this component</label><p class="help">Straight duct callouts are hidden by default. Drag a white callout box directly in the 3D viewer to reposition it.</p><button class="btn small" type="button" id="reset-callout">Reset this callout position</button></div><div class="row" style="margin:0 0 12px"><button class="btn grow" type="button" id="mark-cleaned">✓ Mark cleaned</button><button class="btn danger grow" type="button" id="mark-not-cleaned">✕ Not cleaned</button></div>
         <div class="card" id="panel-editor"><div class="card-title">Access panels <span id="panel-count" class="chip">0</span></div>
           <div class="grid2"><div class="field"><label for="panel-face">Face</label><select id="panel-face"><option value="top">Top face</option><option value="right">Right face</option><option value="left">Left face</option><option value="bottom">Bottom face</option></select></div><div class="field"><label for="panel-at">Along section (%)</label><input type="number" id="panel-at" min="10" max="90" value="50" step="10"></div></div>
           <button class="btn outline wide" id="add-panel">＋ Add access panel</button><div id="panels-list" class="scrolllist" style="margin-top:7px"></div>
@@ -110,12 +128,56 @@
         </div>
         <button class="btn danger wide" id="remove-segment">Remove this and later sections</button>
       </div>
-      <div id="edit-canopy" hidden><div class="card-title" id="canopy-name">Canopy</div><div class="field"><label for="canopy-width">Canopy width (metres)</label><input id="canopy-width" type="number" inputmode="decimal" min="1" max="8" step="0.1"></div><div class="field"><label for="canopy-status">Canopy cleaning status</label><select id="canopy-status"><option value="notcleaned">Not cleaned (red)</option><option value="cleaned">Cleaned (green)</option></select></div><div class="row"><button class="btn main grow" id="outlet-on-selected">＋ Add outlet</button><button class="btn grow" id="select-canopy-outlet">Select first outlet</button></div><p class="help">Each canopy supports multiple separate duct outlets. Multiple outlets can join at a T-piece on the shared main run.</p></div>
-      <div id="edit-outlet" hidden><div class="card-title">Canopy outlet</div><p class="help">This is a separate duct run or a T-piece branch. Use Build to extend it independently.</p><button class="btn main wide" id="build-from-outlet">Build from this outlet</button></div>
+      <div id="edit-canopy" hidden><div class="card-title" id="canopy-name">Canopy</div><div class="field"><label for="canopy-label">Canopy label</label><input id="canopy-label" type="text" maxlength="45" placeholder="Canopy 1"></div><div class="field"><label for="canopy-width">Canopy width (metres)</label><input id="canopy-width" type="number" inputmode="decimal" min="1" max="8" step="0.1"></div><div class="field"><label for="canopy-status">Canopy cleaning status</label><select id="canopy-status"><option value="notcleaned">Not cleaned (red)</option><option value="cleaned">Cleaned (green)</option><option value="partial">Partially cleaned (amber)</option><option value="inaccessible">Inaccessible (red)</option><option value="survey">Survey only (metal)</option><option value="unassigned">Unassigned (metal)</option></select></div><div class="row"><button class="btn main grow" id="outlet-on-selected">＋ Add outlet</button><button class="btn grow" id="select-canopy-outlet">Select first outlet</button></div><p class="help">Each canopy supports multiple separate duct outlets. Multiple outlets can join at a T-piece on the shared main run.</p></div>
+      <div id="edit-structure" hidden>
+       <div class="card-title">Building structure / penetration</div>
+       <div class="field"><label for="edit-structure-label">Display label</label><input id="edit-structure-label" maxlength="60"></div>
+       <div class="grid2"><div class="field"><label for="edit-structure-height">Height (m)</label><input id="edit-structure-height" type="number" min="0.05" max="30" step="0.1"></div><div class="field"><label for="edit-structure-opacity">Transparency %</label><input id="edit-structure-opacity" type="number" min="0" max="95" step="5"></div></div>
+       <div class="field"><label><input id="edit-structure-show-label" type="checkbox" style="width:auto;height:auto;display:inline"> Show structural callout</label></div>
+       <button class="btn danger wide" id="delete-structure">Remove structure</button>
+       <p class="help">For detailed position edits, delete and redraw using the Structure tab.</p>
+     </div>
+     <div id="edit-outlet" hidden><div class="card-title">Canopy outlet</div><p class="help">This is a separate duct run or a T-piece branch. Use Build to extend it independently.</p><button class="btn main wide" id="build-from-outlet">Build from this outlet</button></div>
+    </div>
+    
+    <div class="pane" data-pane="structure">
+      <div class="card-title">Manual room / building structure</div>
+      <p class="help">Coordinates are metres on the drawing's X/Z floor plan. 0,0 is near the first canopy. Walls use a start and end point; ceiling, floor and void zones use opposite corners.</p>
+      <div class="field"><label for="structure-type">Structural object</label><select id="structure-type"><option value="wall">Wall / partition</option><option value="external">External / back wall</option><option value="ceiling">Ceiling</option><option value="floor">Floor</option><option value="void">Ceiling void zone</option><option value="roof">Roof discharge zone</option></select></div>
+      <div class="grid2"><div class="field"><label>Start X (m)<input id="wall-x1" type="number" step="0.1" value="-2"></label></div><div class="field"><label>Start Z (m)<input id="wall-z1" type="number" step="0.1" value="-1"></label></div><div class="field"><label>End X (m)<input id="wall-x2" type="number" step="0.1" value="2"></label></div><div class="field"><label>End Z (m)<input id="wall-z2" type="number" step="0.1" value="-1"></label></div></div>
+      <div class="grid2"><div class="field"><label>Base / elevation (m)<input id="wall-y" type="number" step="0.1" value="0"></label></div><div class="field"><label>Height (m)<input id="wall-height" type="number" min="0.05" step="0.1" value="2.8"></label></div><div class="field"><label>Thickness (mm)<input id="wall-thickness" type="number" min="10" max="1000" value="150"></label></div><div class="field"><label>Transparency %<input id="wall-opacity" type="number" min="0" max="95" value="65"></label></div></div>
+      <div class="field"><label>Name / label (optional)<input id="wall-label" type="text" maxlength="60" placeholder="e.g. Back wall (ceiling void)"></label></div>
+      <button id="add-wall-manual" class="btn main wide">＋ Add structural object</button>
+      <div class="struct-card" style="margin-top:14px"><div class="card-title">Quick penetration across duct</div>
+      <p class="help">First select a duct or elbow in Edit or Runs, then return here. This places a crossing plane at that component's midpoint.</p>
+      <div class="field"><label for="cross-kind">Crossing / hidden section</label><select id="cross-kind"><option value="wall">Through wall</option><option value="ceiling">Through ceiling</option><option value="floor">Through floor</option><option value="void">Hidden in ceiling void</option><option value="boxing">Hidden behind boxing / cladding</option><option value="riser">Inaccessible riser</option></select></div>
+      <div class="field"><label for="cross-name">Optional name</label><input id="cross-name" placeholder="e.g. Kitchen back wall"></div>
+      <button class="btn main wide" id="add-crossing">＋ Add at selected duct</button></div>
+      <button class="btn outline wide" id="structure-visibility">Structural objects: visible</button>
     </div>
     <div class="pane" data-pane="runs"><p class="subtitle">Your complete component list. Tap any item to edit its size, length, direction and status.</p><div id="runs-list" class="scrolllist"></div></div>
+    
+    <div class="pane" data-pane="report"><div class="card-title">Report-ready schematic sheets</div>
+      <div class="grid2"><div class="field"><label for="report-site">Site / customer</label><input id="report-site" placeholder="Drayton Crown"></div><div class="field"><label for="report-date">Survey / clean date</label><input id="report-date" type="date"></div></div>
+      <div class="field"><label for="report-notes">Report notes</label><textarea id="report-notes" rows="3" style="width:100%;min-height:65px;background:#242c31;color:white;border:1px solid #45504f;border-radius:10px;padding:9px" placeholder="Access limitations, riser notes, agreed scope..."></textarea></div>
+      <button id="preview-report" class="btn main wide">▤ Generate 2-page report preview</button>
+      <p class="help">Sheet 1: 3D schematic, labels, component/status list and notes. Sheet 2: plan view, elevation, legend and date. Use Print → Save as PDF on your iPhone. This is a schematic report, not a TR19 certificate.</p>
+      <button id="spiral-toggle" class="btn outline wide">Spiral seam: on</button>
+    </div>
     <div class="pane" data-pane="files"><div class="grid2"><button class="btn main" id="save">Save on this phone</button><button class="btn" id="load">Load saved</button><button class="btn" id="export-png">Export PNG image</button><button class="btn" id="export-json">Backup project JSON</button><button class="btn" id="import-json">Import JSON backup</button><button class="btn danger" id="new-project">New blank project</button></div><input id="loadfile" type="file" accept="application/json,.json"><p class="help">Save uses this browser's storage, so it may disappear if Safari data is cleared. Export a JSON backup to your Files app to keep your work safely. PNG exports the drawing for your report. No account or server is required.</p><p class="help">⚠ Prototype only: schematic, not to scale. Join runs through a T-piece using Edit. Automatic connections are schematic routing and must be checked against the site layout. No compliance or cleaning certification is implied by colouring a section.</p></div>
   </section>
+</div>
+<div id="report-modal" hidden>
+ <div class="report-actions"><button id="print-report" class="btn main">Print / Save PDF</button><button id="close-report" class="btn">Back to builder</button></div>
+ <div id="report-page1" class="report-sheet"></div><div id="report-page2" class="report-sheet"></div>
+</div>
+<div id="elbow-picker" hidden role="dialog" aria-modal="true" aria-labelledby="elbow-picker-title">
+  <div class="elbow-picker-card">
+    <div class="card-title" id="elbow-picker-title">Choose elbow direction</div>
+    <p class="help" id="elbow-picker-info">Tap the direction this elbow turns towards. It will connect automatically.</p>
+    <div id="elbow-directions" class="grid2"></div>
+    <button class="btn wide" type="button" id="cancel-elbow">Cancel</button>
+  </div>
 </div>
 <div id="toast" role="status" aria-live="polite"></div>
 <script type="module">
@@ -124,19 +186,46 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
 const $ = id => document.getElementById(id);
 const U = 100; // one scene metre
-const PALETTE = { unassessed:0xd64b4b, cleaned:0x8bdf3c, notcleaned:0xd64b4b, door:0x1b5b22, canopy:0xb7c1c0 };
+const PALETTE = { unassessed:0x829198,unassigned:0x829198,survey:0x829198,cleaned:0x8bdf3c,notcleaned:0xd64b4b,inaccessible:0xd64b4b,partial:0xedaa4d,door:0x1b5b22,canopy:0xb7c1c0 };
+const STATUS_NAMES={unassigned:'Unassigned',survey:'Survey only',cleaned:'Cleaned',notcleaned:'Not cleaned',inaccessible:'Inaccessible',partial:'Partially cleaned'};
+const statusName=v=>STATUS_NAMES[v]||'Unassigned';
+const escapeHTML=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const dirs={up:[0,1,0],down:[0,-1,0],left:[-1,0,0],right:[1,0,0],front:[0,0,1],back:[0,0,-1]};
 const dirVector=d=>new THREE.Vector3(...dirs[d]);
 const uid=()=>String(++state.idCounter);
 const formatMetres=value=>Number(value).toLocaleString('en-GB',{maximumFractionDigits:2});
-const segmentName=s=>({fan:'Axial fan',axialfan:'Axial fan',boxfan:'Box fan',box:'Plenum / box',tee:'T-piece',elbow:'90° elbow',raincowl:'Rain cowl',hat:'Chinaman’s hat',birdbeak:'Bird-beak outlet',terminal:'Discharge outlet',transition:'Transition'})[s.type] || (s.shape==='round'?'Spiral duct':'Rectangular duct');
-const shortSegmentName=s=>({elbow:'90° elbow',tee:'T-piece',raincowl:'Rain cowl',hat:'Chinaman’s hat',birdbeak:'Bird beak',silencer:'Silencer',boxfan:'Box fan',axialfan:'Axial fan',fan:'Axial fan',box:'Plenum',terminal:'Outlet'})[s.type]||(s.shape==='round'?'Spiral duct':'Rect duct');
+const segmentName=s=>({fan:'Axial fan',axialfan:'Axial fan',boxfan:'Box fan',box:'Box',silencer:'Silencer',tee:'T-piece',elbow:'90° elbow',raincowl:'Rain cowl',hat:'Chinaman’s hat',birdbeak:'Bird-beak outlet',terminal:'Discharge outlet',transition:'Transition'})[s.type] || (s.shape==='round'?'Spiral duct':'Rectangular duct');
+const shortSegmentName=s=>({elbow:'90° elbow',tee:'T-piece',raincowl:'Rain cowl',hat:'Chinaman’s hat',birdbeak:'Bird beak',silencer:'Silencer',boxfan:'Box fan',axialfan:'Axial fan',fan:'Axial fan',box:'Box',terminal:'Outlet'})[s.type]||(s.shape==='round'?'Spiral duct':'Rect duct');
 const compactSize=s=>s.shape==='round'?`Ø${s.size}`:`${s.size}×${s.height||Math.round(s.size*.68)}`;
+const componentLabel=(s,index)=>s.label?.trim()||(s.type==='duct'?`${s.shape==='round'?'Spiral':'Rectangular duct'}, approx ${formatMetres(s.length)} m`:`${shortSegmentName(s)} ${index+1}`);
+const directionText={up:'↑ Up',down:'↓ Down',left:'← Left',right:'→ Right',front:'↙ Forward',back:'↗ Back'};
+function closeElbowPicker(){$('elbow-picker').hidden=true}
+function showElbowPicker(which){
+ const o=activeOutlet(),last=o?.segments.at(-1);
+ if(!o)return toast('Select a duct run first');
+ if(!last)return toast('Add a straight duct before an elbow');
+ if(isTerminated(last))return toast('This run already ends at an outlet');
+ if(o.joinToSegmentId)return toast('Disconnect the joined run first');
+ if(last.type==='elbow')return toast('Add a straight length before another elbow');
+ const wantedShape=which==='elbow-round'?'round':'rect';
+ if(last.shape!==wantedShape)return toast('Choose the elbow matching your incoming duct type');
+ $('elbow-picker-title').textContent= wantedShape==='round'?'Spiral elbow · Choose turn':'Rectangular elbow · Choose turn';
+ $('elbow-picker-info').textContent=`Incoming duct: ${directionText[last.dir]} · ${segmentSize(last)}. Tap the direction of the outgoing duct.`;
+ const host=$('elbow-directions');host.replaceChildren();
+ for(const next of Object.keys(dirs)){
+  if(Math.abs(dirVector(next).dot(dirVector(last.dir)))>.01)continue;
+  const b=document.createElement('button');b.type='button';b.className='btn main';b.textContent=directionText[next];
+  b.addEventListener('click',()=>{closeElbowPicker();addComponent(which,next)});host.appendChild(b);
+ }
+ $('elbow-picker').hidden=false;
+}
+
 const TERMINALS=new Set(['terminal','raincowl','hat','birdbeak']);
 const defaultBranchDir=dir=>dir==='up'||dir==='down'?'right':'up';
 const isTerminated=s=>!!s&&TERMINALS.has(s.type);
 const segmentSize=s=>s.shape==='round'?`Ø${s.size} mm`:`${s.size} × ${s.height||Math.round(s.size*.68)} mm`;
-let state={version:2,idCounter:0,canopies:[],outlets:[],activeOutletId:null,selected:null};
+let state={version:2,idCounter:0,canopies:[],outlets:[],structures:[],labelOffsets:{},activeOutletId:null,selected:null,report:{}};
+let structuresVisible=true,spiralSeamsVisible=true;
 let toastTimer;
 function toast(s){$('toast').textContent=s;$('toast').classList.add('visible');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('visible'),2500)}
 function clamp(v,min,max){return Math.max(min,Math.min(max,v))}
@@ -147,12 +236,12 @@ function segmentById(id){for(const o of state.outlets){const i=o.segments.findIn
 let segmentNodes=new Map();
 let runStarts=new Map();
 function panelById(id){for(const o of state.outlets){for(const s of o.segments){const p=s.panels.find(p=>p.id===id);if(p)return {o,s,p}}}return null}
-function select(kind,id,tab='edit') {state.selected={kind,id};if(kind==='outlet'){state.activeOutletId=id;const o=byId(state.outlets,id);if(o?.parentSegmentId)$('add-dir').value=o.branchDir||'right'}if(kind==='segment'){const r=segmentById(id);if(r)state.activeOutletId=r.o.id}renderUI();if(tab)setTab(tab);highlightSelection()}
+function select(kind,id,tab='edit') {if(kind==='segment')state.activeCrossSegmentId=id;state.selected={kind,id};if(kind==='outlet'){state.activeOutletId=id;const o=byId(state.outlets,id);if(o?.parentSegmentId)$('add-dir').value=o.branchDir||'right'}if(kind==='segment'){const r=segmentById(id);if(r)state.activeOutletId=r.o.id}renderUI();if(tab)setTab(tab);highlightSelection()}
 
-function addCanopy(){const maxRight=state.canopies.reduce((m,c)=>Math.max(m,c.x+(c.width*U/2)), -160);const w=3;const x=state.canopies.length ? maxRight + 230 : 0;const c={id:uid(),name:'Canopy '+(state.canopies.length+1),x,width:w,status:'notcleaned'};state.canopies.push(c);addOutlet(c.id,true);select('canopy',c.id,'build');render3D();fitView();toast(c.name+' added')}
+function addCanopy(){const maxRight=state.canopies.reduce((m,c)=>Math.max(m,c.x+(c.width*U/2)), -160);const w=3;const x=state.canopies.length ? maxRight + 230 : 0;const c={id:uid(),name:'Canopy '+(state.canopies.length+1),x,width:w,status:'unassigned'};state.canopies.push(c);addOutlet(c.id,true);select('canopy',c.id,'build');render3D();fitView();toast(c.name+' added')}
 function addOutlet(canopyId,silent=false){const c=byId(state.canopies,canopyId);if(!c)return;const existing=state.outlets.filter(o=>o.canopyId===canopyId&&!o.parentSegmentId);if(existing.length>=6){toast('Maximum 6 outlets per canopy in this prototype');return}const o={id:uid(),canopyId,segments:[]};state.outlets.push(o);state.activeOutletId=o.id;state.selected={kind:'outlet',id:o.id};render3D();renderUI();if(!silent){fitView(false);toast('Another independent duct outlet added')}return o}
 function suggestedCanopyId(){if(state.selected?.kind==='canopy')return state.selected.id;if(state.selected?.kind==='outlet')return byId(state.outlets,state.selected.id)?.canopyId;if(state.selected?.kind==='segment')return segmentById(state.selected.id)?.o.canopyId;return activeOutlet()?.canopyId||state.canopies[0]?.id}
-function addComponent(which){
+function addComponent(which,elbowTarget=null){
  if(which==='canopy')return addCanopy();
  if(which==='canopy-outlet')return addOutlet(suggestedCanopyId());
  if(which==='panel'){
@@ -165,13 +254,15 @@ function addComponent(which){
  const last=o.segments.at(-1);
  if(isTerminated(last))return toast('This run ends at an outlet. Remove it before extending.');
  if(o.joinToSegmentId)return toast('This run is already joined into a T-piece. Disconnect it before adding more.');
- const dir=$('add-dir').value;
+ const type=which==='rect'||which==='round'?'duct':which.startsWith('tee-')?'tee':which.startsWith('elbow-')?'elbow':which;
+ if(type==='elbow'&&!elbowTarget)return showElbowPicker(which);
+ const dir=type==='elbow'?elbowTarget:(last?.dir || (o.parentSegmentId ? o.branchDir : null) || $('add-dir').value);
  const shape=which==='round'||which==='tee-round'||which==='elbow-round'?'round':which==='rect'||which==='tee-rect'||which==='elbow-rect'?'rect':$('add-shape').value;
- const size=Number($('add-size').value)||500;
- const height=shape==='round'?size:Number($('add-height').value);
+ // Elbows automatically inherit the incoming duct size; no manual duplication needed.
+ const size=type==='elbow'&&last?last.size:(Number($('add-size').value)||500);
+ const height=type==='elbow'&&last?last.height:(shape==='round'?size:Number($('add-height').value));
  if(!(height>=100&&height<=2000))return toast('Height must be 100–2000 mm');
  if(last&&isReverse(last.dir,dir))return toast('180° turns need two separate 90° elbows');
- const type=which==='rect'||which==='round'?'duct':which.startsWith('tee-')?'tee':which.startsWith('elbow-')?'elbow':which;
  if(type==='elbow'){
    if(!last)return toast('Start with a duct section, then add the elbow');
    if(last.type==='elbow')return toast('Add a straight length before the next elbow');
@@ -186,9 +277,16 @@ function addComponent(which){
  const defaultLengths={elbow:.65,tee:.65,silencer:1,axialfan:.85,boxfan:1,box:1,raincowl:.9,hat:.65,birdbeak:.85};
  const length=Number(defaultLengths[type]??$('add-length').value);
  if(!(length>=.2&&length<=30))return toast('Length must be 0.2–30 metres');
- const s={id:uid(),type,dir,length,shape,size,height,status:'notcleaned',panels:[]};
+ const s={id:uid(),type,dir,length,shape,size,height,status:'unassigned',panels:[],notes:'',showLabel:type!=='duct'};
  if(type==='tee')s.branchDir=defaultBranchDir(dir);
  o.segments.push(s);
+ $('add-dir').value=dir;
+ if(type==='elbow'){
+   $('add-shape').value=shape;
+   const sizeSelect=$('add-size');
+   if(![...sizeSelect.options].some(opt=>opt.value===String(size))){const opt=document.createElement('option');opt.value=String(size);opt.textContent=String(size);sizeSelect.appendChild(opt)}
+   sizeSelect.value=String(size);$('add-height').value=String(height);$('build-height-row').hidden=shape==='round';
+ }
  if(type==='tee'){
    const branch={id:uid(),canopyId:o.canopyId,parentSegmentId:s.id,branchDir:s.branchDir,segments:[]};
    state.outlets.push(branch);
@@ -197,6 +295,12 @@ function addComponent(which){
  render3D();renderUI();fitView();setTab('edit');toast(segmentName(s)+' added');
 }
 function addSection(){return addComponent($('add-shape').value==='round'?'round':'rect')}
+function editComponentLabel(text){
+ const r=segmentById(state.selected?.id);if(!r)return;
+ r.s.label=String(text).trim().slice(0,45);
+ render3D();renderUI();toast(r.s.label?'Component labelled: '+r.s.label:'Default component label restored');
+}
+
 function isReverse(a,b){return dirVector(a).dot(dirVector(b))< -0.5}
 function editSegmentProp(prop,value){
  const r=segmentById(state.selected?.id);if(!r)return;
@@ -261,12 +365,13 @@ function layoutRuns(){
 function setTab(name){document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.tab===name));document.querySelectorAll('.pane').forEach(x=>x.classList.toggle('active',x.dataset.pane===name))}
 function renderUI(){
  $('build-run').innerHTML='';for(const o of state.outlets){if(o.parentSegmentId&&state.outlets.some(x=>x.joinToSegmentId===o.parentSegmentId))continue;const op=document.createElement('option');op.value=o.id;op.textContent=labelOutlet(o);$('build-run').appendChild(op)}$('build-run').value=state.activeOutletId||'';
- const sel=state.selected;const seg=sel?.kind==='segment'?segmentById(sel.id):null;
- $('edit-none').hidden=!!sel;$('edit-segment').hidden=!seg;$('edit-canopy').hidden=sel?.kind!=='canopy';$('edit-outlet').hidden=sel?.kind!=='outlet';
- if(seg){const {s,o,index}=seg;$('edit-name').textContent=`${segmentName(s)} ${index+1} · ${segmentSize(s)} · ${formatMetres(s.length)} m`; $('add-shape').value=s.shape;$('edit-length').value=s.length;$('edit-dir').value=s.dir;$('edit-shape').value=s.shape;$('edit-size').value=s.size;$('edit-height').value=s.height||Math.round(s.size*.68);$('edit-height-row').hidden=s.shape==='round';$('edit-status').value=s.status;$('tee-controls').hidden=s.type!=='tee';if(s.type==='tee'){$('tee-branch-dir').value=s.branchDir||defaultBranchDir(s.dir);updateJoinControls(s.id)}$('panel-editor').hidden=!['duct','elbow'].includes(s.type);$('panel-count').textContent=s.panels.length+' panels';const host=$('panels-list');host.replaceChildren();s.panels.forEach((p,i)=>{const b=document.createElement('div');b.className='row';const txt=document.createElement('div');txt.className='grow';txt.style.fontSize='12px';txt.textContent=`${i+1}. ${s.shape==='rect'?'Square':'Oval'} access panel · ${p.face} · ${Math.round(p.at*100)}% along`;const btn=document.createElement('button');btn.className='btn small danger';btn.textContent='Remove';btn.addEventListener('click',()=>removePanel(p.id));b.append(txt,btn);host.appendChild(b)})}
- if(sel?.kind==='canopy'){const c=byId(state.canopies,sel.id);if(c){$('canopy-name').textContent=c.name;$('canopy-width').value=c.width;$('canopy-status').value=c.status==='cleaned'?'cleaned':'notcleaned'}}
+ const ongoing=activeOutlet()?.segments.length>0;$('add-dir').disabled=!!ongoing;const sel=state.selected;const seg=sel?.kind==='segment'?segmentById(sel.id):null;
+ $('edit-none').hidden=!!sel;$('edit-segment').hidden=!seg;$('edit-canopy').hidden=sel?.kind!=='canopy';$('edit-outlet').hidden=sel?.kind!=='outlet';$('edit-structure').hidden=sel?.kind!=='structure';if(sel?.kind==='structure'){const st=byId(state.structures,sel.id);if(st){$('edit-structure-label').value=st.label||'';$('edit-structure-height').value=st.height;$('edit-structure-opacity').value=st.opacity;$('edit-structure-show-label').checked=st.showLabel!==false}}
+ if(seg){const {s,o,index}=seg;$('edit-name').textContent=`${s.label?.trim()||segmentName(s)} ${index+1} · ${segmentSize(s)} · ${formatMetres(s.length)} m`;$('component-label-row').hidden=false;$('edit-component-label').value=s.label||''; $('add-shape').value=s.shape;$('edit-length').value=s.length;$('edit-dir').value=s.dir;$('edit-shape').value=s.shape;$('edit-size').value=s.size;$('edit-height').value=s.height||Math.round(s.size*.68);$('edit-height-row').hidden=s.shape==='round';$('edit-status').value=STATUS_NAMES[s.status]?s.status:'unassigned';$('edit-notes').value=s.notes||'';$('edit-show-label').checked=s.showLabel!==false && (s.type!=='duct'||s.showLabel===true);$('tee-controls').hidden=s.type!=='tee';if(s.type==='tee'){$('tee-branch-dir').value=s.branchDir||defaultBranchDir(s.dir);updateJoinControls(s.id)}$('panel-editor').hidden=!['duct','elbow'].includes(s.type);$('panel-count').textContent=s.panels.length+' panels';const host=$('panels-list');host.replaceChildren();s.panels.forEach((p,i)=>{const b=document.createElement('div');b.className='row';const txt=document.createElement('div');txt.className='grow';txt.style.fontSize='12px';txt.textContent=`${i+1}. ${s.shape==='rect'?'Square':'Oval'} access panel · ${p.face} · ${Math.round(p.at*100)}% along`;const btn=document.createElement('button');btn.className='btn small danger';btn.textContent='Remove';btn.addEventListener('click',()=>removePanel(p.id));b.append(txt,btn);host.appendChild(b)})}
+ if(sel?.kind==='canopy'){const c=byId(state.canopies,sel.id);if(c){$('canopy-name').textContent=c.name;$('canopy-label').value=c.name;$('canopy-width').value=c.width;$('canopy-status').value=STATUS_NAMES[c.status]?c.status:'unassigned'}}
  const list=$('runs-list');list.replaceChildren();
- for(const c of state.canopies){appendItem(list,`▣ ${c.name}`,`${c.width}m canopy · ${c.status==='cleaned'?'cleaned':'not cleaned'} · ${state.outlets.filter(o=>o.canopyId===c.id&&!o.parentSegmentId).length} outlet(s)`,'canopy',c.id);for(const o of state.outlets.filter(o=>o.canopyId===c.id&&!(o.parentSegmentId&&state.outlets.some(x=>x.joinToSegmentId===o.parentSegmentId)))){appendItem(list,o.parentSegmentId?'　↳ T-piece branch':`　↳ Outlet ${state.outlets.filter(a=>a.canopyId===c.id&&!a.parentSegmentId).indexOf(o)+1}`,`${o.segments.length} section(s)${o.joinToSegmentId?' · joined into T-piece':''}${o.id===state.activeOutletId?' · active':''}`,'outlet',o.id);o.segments.forEach((s,i)=>appendItem(list,`　　 ${i+1}. ${segmentName(s)}`,`${segmentSize(s)} · ${formatMetres(s.length)} m · ${s.dir} · ${s.status==='cleaned'?'cleaned':'not cleaned'}${['duct','elbow'].includes(s.type)?' · '+s.panels.length+' panels':''}`,'segment',s.id))}}
+ for(const c of state.canopies){appendItem(list,`▣ ${c.name}`,`${c.width}m canopy · ${statusName(c.status)} · ${state.outlets.filter(o=>o.canopyId===c.id&&!o.parentSegmentId).length} outlet(s)`,'canopy',c.id);for(const o of state.outlets.filter(o=>o.canopyId===c.id&&!(o.parentSegmentId&&state.outlets.some(x=>x.joinToSegmentId===o.parentSegmentId)))){appendItem(list,o.parentSegmentId?'　↳ T-piece branch':`　↳ Outlet ${state.outlets.filter(a=>a.canopyId===c.id&&!a.parentSegmentId).indexOf(o)+1}`,`${o.segments.length} section(s)${o.joinToSegmentId?' · joined into T-piece':''}${o.id===state.activeOutletId?' · active':''}`,'outlet',o.id);o.segments.forEach((s,i)=>appendItem(list,`　　 ${i+1}. ${s.label?.trim()||segmentName(s)}`,`${segmentSize(s)} · ${formatMetres(s.length)} m · ${s.dir} · ${statusName(s.status)}${['duct','elbow'].includes(s.type)?' · '+s.panels.length+' panels':''}`,'segment',s.id))}}
+ for(const st of state.structures)appendItem(list,`▦ ${st.label||structureDefaultLabel(st.kind)}`,`${structureDefaultLabel(st.kind)} · ${st.auto?'crossing / hidden':'manual structure'}`,'structure',st.id);
  $('hudline').textContent=(activeOutlet()?labelOutlet(activeOutlet()):'No active run')+' · '+(activeOutlet()?.segments.length||0)+' sections';
 }
 function appendItem(host,title,details,kind,id){const b=document.createElement('button');b.type='button';b.className='item'+(state.selected?.kind===kind&&state.selected.id===id?' active':'');const strong=document.createElement('span');strong.textContent=title;const sub=document.createElement('span');sub.className='meta';sub.textContent=details;b.append(strong,sub);b.addEventListener('click',()=>select(kind,id,'edit'));host.appendChild(b)}
@@ -278,19 +383,19 @@ scene.add(new THREE.HemisphereLight(0xffffff,0x293830,2.0));const light=new THRE
 const sceneGroup=new THREE.Group();scene.add(sceneGroup);const labelGroup=new THREE.Group();scene.add(labelGroup);const labelSprites=[];let labelsVisible=true;const pickMeshes=[];const raycaster=new THREE.Raycaster();const pointer=new THREE.Vector2();let clickStart=null;let lastBounds=null;
 // Billboard labels use canvas textures so text appears both on the iPhone and in PNG exports.
 // They are excluded from sceneGroup so fitting the camera is based on duct geometry only.
-function createSceneLabel(title,details,anchor,offset=new THREE.Vector3(40,35,42)){
+function createSceneLabel(title,details,anchor,offset=new THREE.Vector3(40,35,42),key='label:'+labelSprites.length){
  const canvas=document.createElement('canvas');canvas.width=560;canvas.height=152;
  const ctx=canvas.getContext('2d');if(!ctx)return;
- ctx.fillStyle='rgba(12,22,24,.95)';ctx.beginPath();ctx.roundRect(4,4,552,144,21);ctx.fill();
- ctx.strokeStyle='rgba(187,218,199,.88)';ctx.lineWidth=3;ctx.stroke();
- ctx.textBaseline='middle';ctx.fillStyle='#ffffff';ctx.font='700 51px -apple-system, BlinkMacSystemFont, Arial, sans-serif';
+ ctx.fillStyle='rgba(255,255,255,.97)';ctx.beginPath();ctx.roundRect(4,4,552,144,21);ctx.fill();
+ ctx.strokeStyle='rgba(85,98,90,.88)';ctx.lineWidth=3;ctx.stroke();
+ ctx.textBaseline='middle';ctx.fillStyle='#14261c';ctx.font='700 51px -apple-system, BlinkMacSystemFont, Arial, sans-serif';
  ctx.fillText(title,22,52,510);
- ctx.fillStyle='#bdd9c6';ctx.font='43px -apple-system, BlinkMacSystemFont, Arial, sans-serif';
+ ctx.fillStyle='#3c4c42';ctx.font='43px -apple-system, BlinkMacSystemFont, Arial, sans-serif';
  ctx.fillText(details||' ',22,107,510);
  const texture=new THREE.CanvasTexture(canvas);texture.colorSpace=THREE.SRGBColorSpace;
  const mat=new THREE.SpriteMaterial({map:texture,transparent:true,depthTest:false,depthWrite:false,toneMapped:false});
  const sprite=new THREE.Sprite(mat);sprite.position.copy(anchor).add(offset);sprite.renderOrder=20;
- sprite.userData.anchor=anchor.clone();labelGroup.add(sprite);labelSprites.push(sprite);
+ sprite.userData.anchor=anchor.clone();sprite.userData.labelKey=key;labelGroup.add(sprite);labelSprites.push(sprite);
  const line=new THREE.Line(new THREE.BufferGeometry().setFromPoints([anchor,sprite.position]),new THREE.LineBasicMaterial({color:0xc0d0c1,transparent:true,opacity:.65,depthTest:false,depthWrite:false}));
  line.renderOrder=19;labelGroup.add(line);sprite.userData.leader=line;
 }
@@ -308,8 +413,8 @@ function clearSceneLabels(){
 let previousLabelLayout=0;
 function scaleSceneLabels(forExport=false){
  if(!labelsVisible)return;
- const height=Math.max(1,forExport?Math.max(1100,viewer.clientHeight):viewer.clientHeight);
- const width=Math.max(1,forExport?1400:viewer.clientWidth);
+ const height=Math.max(1,forExport?(window.__captureHeight||1100):viewer.clientHeight);
+ const width=Math.max(1,forExport?(window.__captureWidth||1400):viewer.clientWidth);
  const count=labelSprites.length;
  const pxW=forExport?200:Math.max(86,Math.min(134,width*.30));
  const pxH=pxW*152/560;
@@ -318,8 +423,8 @@ function scaleSceneLabels(forExport=false){
  const used=[];
  const projected=labelSprites.map((sprite,i)=>{
   const p=sprite.userData.anchor.clone().project(camera);
-  return {sprite,i,p,x:(p.x+1)*width/2,y:(1-p.y)*height/2};
- }).sort((a,b)=>a.y-b.y||a.x-b.x);
+  return {sprite,i,p,x:(p.x+1)*width/2,y:(1-p.y)*height/2,pinned:!!state.labelOffsets?.[sprite.userData.labelKey]};
+ }).sort((a,b)=>Number(b.pinned)-Number(a.pinned)||a.y-b.y||a.x-b.x);
  for(const item of projected){
   const {sprite,p,x,y}=item;
   const depthOK=p.z>=-1.15&&p.z<=1.15;
@@ -333,7 +438,9 @@ function scaleSceneLabels(forExport=false){
   const oppositeSide=x<width/2?right:left;
   const maxTop=Math.max(top,bottom-pxH);
   let best=null;
-  for(const side of [preferredSide,oppositeSide,cx]){
+  const pinned=state.labelOffsets?.[sprite.userData.labelKey];
+  if(pinned){const xx=clamp(x+pinned.dx,left,right),yy=clamp(y+pinned.dy,top+pxH/2,bottom-pxH/2);best={xx,yy,rect:{left:xx-pxW/2-3,right:xx+pxW/2+3,top:yy-pxH/2-3,bottom:yy+pxH/2+3},score:0,collisions:0};}
+  if(!pinned)for(const side of [preferredSide,oppositeSide,cx]){
    for(let step=0;step<=Math.ceil(height/(pxH+5))+2;step++){
     for(const sign of step===0?[0]:[-1,1]){
      const yy=Math.max(top,Math.min(maxTop,y+sign*step*(pxH+6)));
@@ -366,17 +473,16 @@ function toggleLabels(){labelsVisible=!labelsVisible;labelGroup.visible=labelsVi
 function material(color,metalness=.12){return new THREE.MeshStandardMaterial({color,metalness,roughness:.55,side:THREE.DoubleSide})}
 function meshBox(w,h,l,color){return new THREE.Mesh(new THREE.BoxGeometry(Math.max(1,w),Math.max(1,h),Math.max(1,l)),material(color))}
 function makeCanopy(c){
- const width=c.width*U;const body=meshBox(width,56,95,PALETTE[c.status==='cleaned'?'cleaned':'notcleaned']);
+ const width=c.width*U;const body=meshBox(width,56,95,PALETTE[c.status]||PALETTE.unassigned);
  body.position.set(c.x,24,0);sceneGroup.add(body);addPick(body,'canopy',c.id);
- createSceneLabel(c.name,`${formatMetres(c.width)} m · ${c.status==='cleaned'?'cleaned':'not cleaned'}`,new THREE.Vector3(c.x,65,0),new THREE.Vector3(0,35,75));
+ createSceneLabel(c.name,`${formatMetres(c.width)} m`,new THREE.Vector3(c.x,65,0),new THREE.Vector3(0,35,75),`canopy:${c.id}`);
 }
 function makeOutletMarker(o){
  if(o.parentSegmentId)return;
  const pos=outletPosition(o);
  const ring=new THREE.Mesh(new THREE.CylinderGeometry(19,19,5,24),material(0x31563a));
  ring.position.copy(pos);sceneGroup.add(ring);addPick(ring,'outlet',o.id);
- const idx=state.outlets.filter(x=>x.canopyId===o.canopyId&&!x.parentSegmentId).indexOf(o)+1;
- createSceneLabel(`Outlet ${idx}`,canopyForOutlet(o)?.name||'Canopy outlet',pos,new THREE.Vector3(-28,17,-62));
+ // The outlet marker remains selectable; it does not need a separate callout.
 }
 function addPick(obj,kind,id){obj.userData.pick={kind,id};pickMeshes.push(obj)}
 function wordOnBody(group,text,width,height){
@@ -590,6 +696,17 @@ function addComponentDetails(group,s,cross,len){
   if(round){const m=simpleCylinder(group,cross/2,len,col);addPick(m,'segment',s.id)}else block(cross,height,len);
  }
 }
+function addSpiralSeam(group,cross,len,s){
+ if(!spiralSeamsVisible||s.shape!=='round'||s.type!=='duct'||len<8)return;
+ // A thin helix following the cylindrical body, clearly identifying spiral-wound duct.
+ const turns=Math.max(1,Math.min(80,len/25)),steps=Math.min(950,Math.max(56,Math.round(turns*24)));
+ const radius=cross/2+.26,points=[];
+ for(let j=0;j<=steps;j++){const t=j/steps,angle=t*turns*2*Math.PI;
+  points.push(new THREE.Vector3(Math.cos(angle)*radius,Math.sin(angle)*radius,(t-.5)*len));}
+ const tube=new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points),Math.min(1000,steps),.38,4,false);
+ const seam=new THREE.Mesh(tube,new THREE.MeshStandardMaterial({color:0x2d3c35,metalness:.22,roughness:.65,transparent:true,opacity:.88}));
+ group.add(seam);
+}
 function addDuctStraight(o,s,i,start,end){const d=dirVector(s.dir),len=start.distanceTo(end),center=start.clone().add(end).multiplyScalar(.5);const cross=s.size/10;// 500mm = 50 scene units
  let mesh;
  if(s.shape==='round')mesh=new THREE.Mesh(new THREE.CylinderGeometry(cross/2,cross/2,Math.max(len,.05),28),material(PALETTE[s.status]));
@@ -599,7 +716,7 @@ function addDuctStraight(o,s,i,start,end){const d=dirVector(s.dir),len=start.dis
   ?new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,0,1),d)
   :rectFrameForSection(s,d).quaternion;
  if(s.shape==='round')mesh.geometry.rotateX(Math.PI/2);
- const group=new THREE.Group();group.position.copy(center);group.quaternion.copy(q);sceneGroup.add(group);group.add(mesh);addPick(mesh,'segment',s.id);addComponentDetails(group,s,cross,Math.max(len,1));if((s.type||'duct')==='duct')for(const p of s.panels)makePanel(group,s,p,len);
+ const group=new THREE.Group();group.position.copy(center);group.quaternion.copy(q);sceneGroup.add(group);group.add(mesh);addPick(mesh,'segment',s.id);addSpiralSeam(group,cross,len,s);addComponentDetails(group,s,cross,Math.max(len,1));if((s.type||'duct')==='duct')for(const p of s.panels)makePanel(group,s,p,len);
  if((s.type||'duct')==='duct'){const edges=new THREE.LineSegments(new THREE.EdgesGeometry(mesh.geometry,24),new THREE.LineBasicMaterial({color:0x25372d,transparent:true,opacity:.42}));mesh.add(edges)}
 }
 function makeElbowPanel(node,incoming,p,r){
@@ -627,7 +744,7 @@ function makePanel(group,s,p,length){const size=s.size/10;const g=panelGroup(p.f
  }
  // No invented panel dimensions: panel sizes here are schematic rather than surveyed measurements.
  const anchor=group.localToWorld(g.position.clone());
- createSceneLabel(`${s.shape==='rect'?'Square':'Oval'} panel`,`${p.face} · ${Math.round(p.at*100)}%`,anchor,new THREE.Vector3(32,18,55));
+ createSceneLabel(`${s.shape==='rect'?'Square':'Oval'} panel`,`${p.face} · ${Math.round(p.at*100)}%`,anchor,new THREE.Vector3(32,18,55),`panel:${p.id}`);
 }
 function makeElbow(pivot,da,db,prev,next,r,options={}){
  const pin=pivot.clone().addScaledVector(da,-r),pout=pivot.clone().addScaledVector(db,r);
@@ -801,9 +918,65 @@ function makeJoinRoute(outlet){
    const prev={...dummy,id:base.id},next={...dummy};makeElbow(leg.b,leg.d,legs[i+1].d,prev,next,rad[i]);
   }
  });
- const mid=cleanPoints[Math.floor(cleanPoints.length/2)];
- createSceneLabel('Joined outlet',`${labelOutlet(outlet)} → T-piece`,mid,new THREE.Vector3(40,42,30));
+ // A joined route is ductwork, so it has no automatic 3D text callout.
 }
+// Walls, horizontal slabs, void volumes and duct-penetration zones.
+const structureDefaultLabel=kind=>({wall:'Wall',external:'Back / external wall',ceiling:'Ceiling',floor:'Floor',void:'Ceiling void',roof:'Roof discharge zone',boxing:'Hidden behind boxing',riser:'Inaccessible riser'})[kind]||'Building structure';
+function makeStructure(st){
+ const x1=Number(st.x1)*U,z1=Number(st.z1)*U,x2=Number(st.x2)*U,z2=Number(st.z2)*U;
+ const y=Number(st.y)*U,h=Math.max(5,Number(st.height)*U),thick=Math.max(1,Number(st.thickness)/10);
+ const opacity=1-clamp(Number(st.opacity),0,95)/100;
+ const color=st.kind==='void'||st.kind==='boxing'||st.kind==='riser'?0x889aa8:st.kind==='floor'?0x6d8381:0xa3aab0;
+ const mx=(x1+x2)/2,mz=(z1+z2)/2;
+ const group=new THREE.Group();sceneGroup.add(group);
+ let mesh;
+ if(['wall','external'].includes(st.kind)){
+  const dist=Math.max(4,Math.hypot(x2-x1,z2-z1));
+  mesh=new THREE.Mesh(new THREE.BoxGeometry(dist,h,thick),material(color));
+  mesh.rotation.y=-Math.atan2(z2-z1,x2-x1);mesh.position.set(mx,y+h/2,mz);
+ }else if(['ceiling','floor','roof'].includes(st.kind)){
+  mesh=new THREE.Mesh(new THREE.BoxGeometry(Math.max(15,Math.abs(x2-x1)),thick,Math.max(15,Math.abs(z2-z1))),material(color));
+  mesh.position.set(mx,y,mz);
+ }else{
+  mesh=new THREE.Mesh(new THREE.BoxGeometry(Math.max(15,Math.abs(x2-x1)),h,Math.max(15,Math.abs(z2-z1))),material(color));
+  mesh.position.set(mx,y+h/2,mz);
+ }
+ mesh.material.transparent=true;mesh.material.opacity=opacity;mesh.material.depthWrite=false;mesh.renderOrder=4;
+ group.add(mesh);addPick(mesh,'structure',st.id);
+ if(st.showLabel!==false)createSceneLabel(st.label||structureDefaultLabel(st.kind),'',mesh.position.clone().add(new THREE.Vector3(0,Math.max(h*.3,14),0)),undefined,`structure:${st.id}`);
+}
+function addManualStructure(){
+ const data=['x1','z1','x2','z2'].map(id=>Number($('wall-'+id).value));
+ if(data.some(v=>!Number.isFinite(v)||Math.abs(v)>500))return toast('Enter valid start/end coordinates within 500 m');
+ if(Math.hypot(data[2]-data[0],data[3]-data[1])<.05)return toast('Start and end must be different');
+ const kind=$('structure-type').value;
+ const height=Number($('wall-height').value),thickness=Number($('wall-thickness').value),opacity=Number($('wall-opacity').value),y=Number($('wall-y').value);
+ if(!Number.isFinite(y)||height<.05||height>30||thickness<10||thickness>1000||opacity<0||opacity>95)return toast('Check the dimensions or transparency values');
+ const st={id:uid(),kind,x1:data[0],z1:data[1],x2:data[2],z2:data[3],y,height,thickness,opacity,label:$('wall-label').value.trim().slice(0,60)||`${structureDefaultLabel(kind)} ${state.structures.length+1}`,showLabel:true,auto:false};
+ state.structures.push(st);select('structure',st.id,'edit');render3D();fitView();toast('Structure added');
+}
+function addCrossing(){
+ const r=segmentById(state.selected?.kind==='segment'?state.selected.id:state.activeCrossSegmentId);
+ if(!r)return toast('Select the duct or elbow first, then add a crossing');
+ const node=segmentNodes.get(r.s.id);if(!node)return toast('Cannot locate the selected duct');
+ const mid=node.start.clone().lerp(node.end,.5),d=dirVector(r.s.dir);
+ const kind=$('cross-kind').value,planeKind=kind==='boxing'||kind==='riser'||kind==='void'?'void':kind;
+ const dx=Math.abs(d.x)+Math.abs(d.z)<.05?1:-d.z,dz=Math.abs(d.x)+Math.abs(d.z)<.05?0:d.x;
+ const half=1.05*U;
+ const st={id:uid(),kind:planeKind,x1:(mid.x-dx*half)/U,z1:(mid.z-dz*half)/U,x2:(mid.x+dx*half)/U,z2:(mid.z+dz*half)/U,
+ y:mid.y/U-(kind==='wall'?1.3:0),height:kind==='wall'?2.6:1.25,thickness:kind==='wall'?150:100,opacity:kind==='wall'?70:78,
+ label:$('cross-name').value.trim().slice(0,60)||({wall:'Through wall',ceiling:'Ceiling penetration',floor:'Floor penetration',void:'Hidden in ceiling void',boxing:'Hidden behind cladding / boxing',riser:'Inaccessible riser'})[kind],showLabel:true,auto:true,anchorSegmentId:r.s.id};
+ if(kind==='void'||kind==='boxing'||kind==='riser'){
+  st.x1=(mid.x-70)/U;st.x2=(mid.x+70)/U;st.z1=(mid.z-70)/U;st.z2=(mid.z+70)/U;st.y=(mid.y-60)/U;
+ }
+ if(kind==='ceiling'||kind==='floor'){
+  st.x1=(mid.x-100)/U;st.x2=(mid.x+100)/U;st.z1=(mid.z-100)/U;st.z2=(mid.z+100)/U;st.y=mid.y/U;
+ }
+ state.structures.push(st);state.activeCrossSegmentId=r.s.id;select('structure',st.id,'edit');render3D();fitView(false);toast('Crossing added at selected section');
+}
+function editStructure(key,value){const st=byId(state.structures,state.selected?.id);if(!st)return;st[key]=value;render3D();renderUI()}
+function removeStructure(){const id=state.selected?.id;state.structures=state.structures.filter(x=>x.id!==id);state.selected=null;render3D();renderUI();toast('Structure removed')}
+
 function render3D(){
  rectRunFrames.clear();
  clearSceneLabels();
@@ -836,7 +1009,7 @@ function render3D(){
      if(followingTransition)makeReducer(n.s,after.s,exitEnd,n.end.clone().addScaledVector(d,followingTransition/2));
      for(const p of n.s.panels)makeElbowPanel(n,before.s,p,radius);
      const labelAnchor=n.start.clone().addScaledVector(d,radius*.45).addScaledVector(dirVector(before.s.dir),-radius*.45);
-     createSceneLabel(`90° elbow ${i+1}`,`${compactSize(n.s)} · ${n.s.status==='cleaned'?'✓':'✕'}`,labelAnchor);
+     if(n.s.showLabel!==false)createSceneLabel(componentLabel(n.s,i),n.s.notes||compactSize(n.s),labelAnchor,undefined,`segment:${n.s.id}`);
      return;
    }
    const previousTurn=i>0?radii[i-1]:0,nextTurn=i<nodes.length-1?radii[i]:0;
@@ -845,7 +1018,8 @@ function render3D(){
    const end=n.end.clone().addScaledVector(d,-(nextTurn||nextTransition*.5));
    addDuctStraight(o,n.s,i,start,end);
    const mid=n.start.clone().lerp(n.end,.5);
-   createSceneLabel(`${shortSegmentName(n.s)} ${i+1}`,`${compactSize(n.s)} · ${formatMetres(n.s.length)}m · ${n.s.status==='cleaned'?'✓':'✕'}`,mid,new THREE.Vector3(i%2? -58:52,32+i%3*14,40));
+   // Straight duct runs remain unlabelled; individual fittings get editable callouts.
+   if(n.s.showLabel!==false&&(n.s.type!=='duct'||n.s.showLabel===true))createSceneLabel(componentLabel(n.s,i),n.s.notes|| (n.s.type==='duct'?compactSize(n.s):`${compactSize(n.s)} · ${formatMetres(n.s.length)} m`),mid,new THREE.Vector3(i%2? -58:52,32+i%3*14,40),`segment:${n.s.id}`);
    if(after){
     if(after.s.type==='elbow')return; // manual elbow draws its own geometry and status
     const nextD=dirVector(after.s.dir),turn=!!radii[i];
@@ -863,6 +1037,7 @@ function render3D(){
   });
  }
  for(const o of state.outlets)if(o.joinToSegmentId)makeJoinRoute(o);
+ if(structuresVisible)for(const st of state.structures)makeStructure(st);
  highlightSelection();
 }
 function highlightSelection(){const sel=state.selected;for(const m of pickMeshes){if(!m.isMesh)continue;const p=m.userData.pick;if(!p)continue;if(!m.material?.emissive)continue;m.material.emissive.setHex(sel&&p.kind===sel.kind&&p.id===sel.id?0x354b0c:0x000000);m.material.emissiveIntensity=.7}}
@@ -892,14 +1067,66 @@ function fitView(showToast=false){
  if(showToast)toast('Drawing centred and fitted');
 }
 function resize(){const w=Math.max(1,viewer.clientWidth),h=Math.max(1,viewer.clientHeight);camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h,false)}new ResizeObserver(resize).observe(viewer);resize();
-let pStart=null;renderer.domElement.addEventListener('pointerdown',e=>{pStart={x:e.clientX,y:e.clientY,t:Date.now()}});renderer.domElement.addEventListener('pointerup',e=>{if(!pStart||Math.hypot(e.clientX-pStart.x,e.clientY-pStart.y)>9)return;const r=renderer.domElement.getBoundingClientRect();pointer.set(((e.clientX-r.left)/r.width)*2-1,-((e.clientY-r.top)/r.height)*2+1);raycaster.setFromCamera(pointer,camera);const hits=raycaster.intersectObjects(pickMeshes,false);const hit=hits.find(h=>h.object.userData.pick);if(hit){const p=hit.object.userData.pick;select(p.kind,p.id,'edit')}pStart=null});
+let pStart=null,dragLabel=null;
+renderer.domElement.addEventListener('pointerdown',e=>{
+ const rect=renderer.domElement.getBoundingClientRect();pointer.set((e.clientX-rect.left)/rect.width*2-1,-((e.clientY-rect.top)/rect.height)*2+1);raycaster.setFromCamera(pointer,camera);
+ const hit=labelsVisible?raycaster.intersectObjects(labelSprites,false)[0]:null;
+ if(hit?.object?.userData?.labelKey){const sprite=hit.object,key=sprite.userData.labelKey,anchor=sprite.userData.anchor.clone().project(camera);
+  const x=(anchor.x+1)*rect.width/2,y=(1-anchor.y)*rect.height/2;
+  const prev=state.labelOffsets[key]||{dx:0,dy:0};
+  dragLabel={key,x:e.clientX,y:e.clientY,dx:prev.dx,dy:prev.dy};controls.enabled=false;pStart=null;
+  e.stopImmediatePropagation();e.preventDefault();try{renderer.domElement.setPointerCapture(e.pointerId)}catch(err){}
+  return;
+ }
+ pStart={x:e.clientX,y:e.clientY,t:Date.now()};
+},true);
+renderer.domElement.addEventListener('pointermove',e=>{if(!dragLabel)return;state.labelOffsets[dragLabel.key]={dx:dragLabel.dx+e.clientX-dragLabel.x,dy:dragLabel.dy+e.clientY-dragLabel.y};scaleSceneLabels();e.stopImmediatePropagation();e.preventDefault()},true);
+renderer.domElement.addEventListener('pointercancel',()=>{dragLabel=null;controls.enabled=true},true);
+renderer.domElement.addEventListener('pointerup',e=>{if(dragLabel){dragLabel=null;controls.enabled=true;e.stopImmediatePropagation();e.preventDefault();return}if(!pStart||Math.hypot(e.clientX-pStart.x,e.clientY-pStart.y)>9)return;const r=renderer.domElement.getBoundingClientRect();pointer.set(((e.clientX-r.left)/r.width)*2-1,-((e.clientY-r.top)/r.height)*2+1);raycaster.setFromCamera(pointer,camera);const hits=raycaster.intersectObjects(pickMeshes,false);const hit=hits.find(h=>h.object.userData.pick);if(hit){const p=hit.object.userData.pick;select(p.kind,p.id,'edit')}pStart=null});
 function frame(t=0){requestAnimationFrame(frame);controls.update();if(t-previousLabelLayout>90){scaleSceneLabels();previousLabelLayout=t}renderer.render(scene,camera)}frame();
 function downloadBlob(blob,name){const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(url);a.remove()},2000)}
 function exportImage(){const w=1400,h=1100;const prevW=viewer.clientWidth,prevH=viewer.clientHeight,prevAspect=camera.aspect,prevRatio=renderer.getPixelRatio();renderer.setPixelRatio(1);renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();scaleSceneLabels(true);renderer.render(scene,camera);const image=renderer.domElement.toDataURL('image/png');renderer.setPixelRatio(prevRatio);renderer.setSize(prevW,prevH,false);camera.aspect=prevAspect;camera.updateProjectionMatrix();scaleSceneLabels();const pic=new Image();pic.onload=()=>{const c=document.createElement('canvas');c.width=w;c.height=h+130;const ctx=c.getContext('2d');ctx.fillStyle='#10171a';ctx.fillRect(0,0,c.width,c.height);ctx.fillStyle='#e9f2e6';ctx.font='bold 32px Arial';ctx.fillText('VENTA-CLEAN SW  |  EXTRACT SCHEMATIC',36,52);ctx.font='19px Arial';ctx.fillStyle='#a6bba9';ctx.fillText(`${state.canopies.length} canopy(s)   ·   ${state.outlets.length} outlet(s)   ·   schematic, not to scale`,36,89);ctx.drawImage(pic,0,110);c.toBlob(b=>downloadBlob(b,'venta-clean-schematic.png'),'image/png');toast('PNG image prepared')};pic.src=image}
 function snapshot(){return JSON.stringify(state,(key,value)=>value)}
 function validData(d){return d&&d.version===2&&Array.isArray(d.canopies)&&Array.isArray(d.outlets)&&typeof d.idCounter==='number'}
-function loadSnapshot(raw){const d=JSON.parse(raw);if(!validData(d))throw Error('Not a version 2 schematic');for(const o of d.outlets||[])for(const s of o.segments||[]){if(s.status==='unassessed')s.status='notcleaned';if(!s.type)s.type='duct';if(!s.height)s.height=Math.round(s.size*.68)}for(const o of d.outlets||[])if(o.parentSegmentId&&!o.branchDir){const r=(d.outlets||[]).flatMap(x=>x.segments).find(s=>s.id===o.parentSegmentId);o.branchDir=r?.branchDir||defaultBranchDir(r?.dir||'up')}for(const c of d.canopies)c.status=c.status==='cleaned'?'cleaned':'notcleaned';for(const o of d.outlets)if(o.joinToSegmentId&&!d.outlets.some(parent=>parent.segments.some(seg=>seg.id===o.joinToSegmentId&&seg.type==='tee')))delete o.joinToSegmentId;state=d;state.selected=null;state.activeOutletId=byId(state.outlets,state.activeOutletId)?state.activeOutletId:state.outlets[0]?.id||null;render3D();renderUI();fitView()}
-function newProject(){state={version:2,idCounter:0,canopies:[],outlets:[],activeOutletId:null,selected:null};const c={id:uid(),name:'Canopy 1',x:0,width:3,status:'notcleaned'};state.canopies.push(c);addOutlet(c.id,true);state.selected={kind:'outlet',id:state.activeOutletId};render3D();renderUI();fitView()}
+function loadSnapshot(raw){const d=JSON.parse(raw);if(!validData(d))throw Error('Not a version 2 schematic');for(const o of d.outlets||[])for(const s of o.segments||[]){if(s.status==='unassessed')s.status='notcleaned';if(!s.type)s.type='duct';if(!s.height)s.height=Math.round(s.size*.68)}for(const o of d.outlets||[])if(o.parentSegmentId&&!o.branchDir){const r=(d.outlets||[]).flatMap(x=>x.segments).find(s=>s.id===o.parentSegmentId);o.branchDir=r?.branchDir||defaultBranchDir(r?.dir||'up')}for(const c of d.canopies)c.status=STATUS_NAMES[c.status]?c.status:'notcleaned';for(const o of d.outlets)if(o.joinToSegmentId&&!d.outlets.some(parent=>parent.segments.some(seg=>seg.id===o.joinToSegmentId&&seg.type==='tee')))delete o.joinToSegmentId;d.structures=Array.isArray(d.structures)?d.structures:[];d.labelOffsets=d.labelOffsets||{};d.report=d.report||{};state=d;$('report-site').value=d.report.site||'';$('report-date').value=d.report.date||new Date().toISOString().slice(0,10);$('report-notes').value=d.report.notes||'';state.selected=null;state.activeOutletId=byId(state.outlets,state.activeOutletId)?state.activeOutletId:state.outlets[0]?.id||null;render3D();renderUI();fitView()}
+function newProject(){state={version:2,idCounter:0,canopies:[],outlets:[],structures:[],labelOffsets:{},report:{},activeOutletId:null,selected:null};const c={id:uid(),name:'Canopy 1',x:0,width:3,status:'unassigned'};state.canopies.push(c);addOutlet(c.id,true);state.selected={kind:'outlet',id:state.activeOutletId};render3D();renderUI();fitView()}
+
+// Browser-printable two-sheet survey report with three model views.
+function captureView(kind){
+ const w=1300,h=780,old={position:camera.position.clone(),up:camera.up.clone(),target:controls.target.clone(),aspect:camera.aspect,near:camera.near,far:camera.far,pixelRatio:renderer.getPixelRatio(),width:viewer.clientWidth,height:viewer.clientHeight};
+ const bounds=new THREE.Box3().setFromObject(sceneGroup),center=bounds.getCenter(new THREE.Vector3());
+ const radius=Math.max(120,bounds.getBoundingSphere(new THREE.Sphere()).radius);
+ renderer.setPixelRatio(1);renderer.setSize(w,h,false);window.__captureWidth=w;window.__captureHeight=h;
+ camera.aspect=w/h;camera.up.set(0,1,0);const dist=radius/Math.sin(THREE.MathUtils.degToRad(camera.fov)/2)*1.5;
+ if(kind==='plan'){camera.position.copy(center).add(new THREE.Vector3(.0001,dist,0));camera.up.set(0,0,-1)}
+ else if(kind==='side'){camera.position.copy(center).add(new THREE.Vector3(0,0,dist));camera.up.set(0,1,0)}
+ else camera.position.copy(center).add(new THREE.Vector3(dist*.65,dist*.48,dist*.74));
+ controls.target.copy(center);camera.near=.1;camera.far=Math.max(10000,dist*8);camera.lookAt(center);camera.updateProjectionMatrix();
+ scaleSceneLabels(true);renderer.render(scene,camera);const data=renderer.domElement.toDataURL('image/png');
+ camera.position.copy(old.position);camera.up.copy(old.up);controls.target.copy(old.target);camera.aspect=old.aspect;camera.near=old.near;camera.far=old.far;camera.updateProjectionMatrix();
+ renderer.setPixelRatio(old.pixelRatio);renderer.setSize(Math.max(1,old.width),Math.max(1,old.height),false);delete window.__captureWidth;delete window.__captureHeight;controls.update();scaleSceneLabels();renderer.render(scene,camera);
+ return data;
+}
+function reportRows(){
+ const rows=[];
+ for(const c of state.canopies){rows.push({name:c.name,details:`${formatMetres(c.width)} m canopy`,status:statusName(c.status)});
+ for(const o of state.outlets.filter(o=>o.canopyId===c.id))for(const s of o.segments){rows.push({name:s.label||segmentName(s),details:`${compactSize(s)} · ${formatMetres(s.length)} m${s.notes?' · '+s.notes:''}`,status:statusName(s.status)})}}
+ for(const st of state.structures)rows.push({name:st.label||structureDefaultLabel(st.kind),details:'Building structure / crossing',status:'Structure'});
+ return rows;
+}
+function buildReport(){
+ state.report={site:$('report-site').value.trim().slice(0,100),date:$('report-date').value,notes:$('report-notes').value.trim().slice(0,1500)};
+ if(!structuresVisible){structuresVisible=true;$('structure-visibility').textContent='Structural objects: visible';render3D()}
+ try{
+  const iso=captureView('iso'),plan=captureView('plan'),side=captureView('side');
+  const site=escapeHTML(state.report.site||'Untitled site'),date=escapeHTML(state.report.date||new Date().toISOString().slice(0,10));
+  const items=reportRows(),entries=items.map(r=>`<tr><td>${escapeHTML(r.name)}</td><td>${escapeHTML(r.details)}</td><td>${escapeHTML(r.status)}</td></tr>`).join('');
+  const notes=escapeHTML(state.report.notes||'No additional notes recorded.').replace(/\n/g,'<br>');
+  $('report-page1').innerHTML=`<h2>Venta-Clean SW — 3D extract schematic</h2><div class="report-muted">${site} · ${date} · Sheet 1 of 2 · Schematic only, not to scale</div><img src="${iso}" alt="3D view"><h3>Component / cleaning status list</h3><table class="report-table"><thead><tr><th>Component</th><th>Dimensions / notes</th><th>Status</th></tr></thead><tbody>${entries}</tbody></table><h3>Site notes</h3><p>${notes}</p>`;
+  $('report-page2').innerHTML=`<h2>Venta-Clean SW — Plan and elevation</h2><div class="report-muted">${site} · ${date} · Sheet 2 of 2 · Schematic only, not to scale</div><div class="report-double"><div><h3>Plan (top view)</h3><img src="${plan}" alt="plan"></div><div><h3>Side elevation</h3><img src="${side}" alt="elevation"></div></div><h3>Colour key</h3><p>🟩 Cleaned &nbsp; 🟥 Not cleaned / inaccessible &nbsp; 🟧 Partially cleaned &nbsp; ⬜ Unassigned / survey only &nbsp; ▧ Building structure</p><p class="report-muted">Drawing date: ${date} · ${items.length} recorded objects · Drawing is a visual survey aid, not an engineering drawing or a cleaning certificate.</p>`;
+  $('report-modal').hidden=false;$('report-modal').scrollTop=0;toast('Two-page report prepared');
+ }catch(err){console.error(err);toast('Could not generate report image; try a smaller drawing')}
+}
 
 // Events
 for(const tab of document.querySelectorAll('.tab'))tab.addEventListener('click',()=>setTab(tab.dataset.tab));
@@ -908,6 +1135,12 @@ $('add-canopy').addEventListener('click',addCanopy);
 $('add-outlet').addEventListener('click',()=>addOutlet(suggestedCanopyId()));
 $('build-run').addEventListener('change',e=>select('outlet',e.target.value,'build'));
 $('add-duct').addEventListener('click',addSection);
+$('cancel-elbow').addEventListener('click',closeElbowPicker);
+$('elbow-picker').addEventListener('click',e=>{if(e.target===$('elbow-picker'))closeElbowPicker()});
+$('edit-component-label').addEventListener('change',e=>editComponentLabel(e.target.value));
+$('edit-notes').addEventListener('change',e=>{const r=segmentById(state.selected?.id);if(r){r.s.notes=e.target.value.trim().slice(0,120);render3D();renderUI()}});
+$('edit-show-label').addEventListener('change',e=>{const r=segmentById(state.selected?.id);if(r){r.s.showLabel=e.target.checked;render3D();renderUI()}});$('reset-callout').addEventListener('click',()=>{const id=state.selected?.id;delete state.labelOffsets['segment:'+id];scaleSceneLabels();toast('Callout position reset')});
+$('canopy-label').addEventListener('change',e=>{const c=byId(state.canopies,state.selected?.id);if(!c)return;c.name=String(e.target.value).trim().slice(0,45)||c.name;render3D();renderUI();toast('Canopy label updated')});
 $('add-shape').addEventListener('change',e=>{$('add-size-label').textContent=e.target.value==='round'?'Diameter (mm)':'Duct width (mm)';$('build-height-row').hidden=e.target.value==='round'});
 for(const prop of ['length','dir','shape','size','height','status'])$('edit-'+prop).addEventListener('change',e=>editSegmentProp(prop,e.target.value));
 $('mark-cleaned').addEventListener('click',()=>editSegmentProp('status','cleaned'));
@@ -931,8 +1164,20 @@ $('load').addEventListener('click',()=>{try{const raw=localStorage.getItem('vent
 $('export-json').addEventListener('click',()=>{downloadBlob(new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),'venta-clean-project.json');toast('Project backup downloaded')});
 $('import-json').addEventListener('click',()=>$('loadfile').click());$('loadfile').addEventListener('change',async e=>{const file=e.target.files[0];if(!file)return;try{loadSnapshot(await file.text());toast('Backup imported')}catch(err){toast('Invalid project JSON file')}e.target.value=''});
 $('export-png').addEventListener('click',exportImage);
-$('new-project').addEventListener('click',()=>{if(confirm('Start a new schematic? Export a backup first if you need this drawing.')){newProject();setTab('build');toast('New project ready')}});
-newProject();
+$('add-wall-manual').addEventListener('click',addManualStructure);
+$('add-crossing').addEventListener('click',addCrossing);
+$('structure-visibility').addEventListener('click',()=>{structuresVisible=!structuresVisible;$('structure-visibility').textContent='Structural objects: '+(structuresVisible?'visible':'hidden');render3D();fitView(false)});
+$('edit-structure-label').addEventListener('change',e=>editStructure('label',e.target.value.trim().slice(0,60)));
+$('edit-structure-height').addEventListener('change',e=>editStructure('height',clamp(Number(e.target.value)||.1,.05,30)));
+$('edit-structure-opacity').addEventListener('change',e=>editStructure('opacity',clamp(Number(e.target.value)||0,0,95)));
+$('edit-structure-show-label').addEventListener('change',e=>editStructure('showLabel',e.target.checked));
+$('delete-structure').addEventListener('click',removeStructure);
+$('spiral-toggle').addEventListener('click',()=>{spiralSeamsVisible=!spiralSeamsVisible;$('spiral-toggle').textContent='Spiral seam: '+(spiralSeamsVisible?'on':'off');render3D()});
+$('preview-report').addEventListener('click',buildReport);
+$('close-report').addEventListener('click',()=>{$('report-modal').hidden=true});
+$('print-report').addEventListener('click',()=>window.print());
+$('new-project').addEventListener('click' ,()=>{if(confirm('Start a new schematic? Export a backup first if you need this drawing.')){newProject();setTab('build');toast('New project ready')}});
+$('report-date').value=new Date().toISOString().slice(0,10);newProject();
 </script>
 </body>
 </html>
